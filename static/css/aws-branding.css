@@ -1,4 +1,4 @@
-/* Dark-mode AWS branding matching the FCAJ workshop sample */
+/* Dark-gray AWS branding matching the FCAJ workshop sample */
 :root {
   --aws-header-bg: #233349;
   --aws-header-border: #3c5879;
@@ -6,13 +6,13 @@
   --aws-active-bg: #0d1014;
   --aws-search-bg: #1a2433;
   --aws-search-border: #486280;
-  --aws-content-bg: #121212;
-  --aws-text: #e6e6e6;
+  --aws-content-bg: #1f2328;   /* Soft dark gray page background */
+  --aws-text: #e6e8eb;
   --aws-text-muted: #d0d4da;
   --aws-number-muted: #6f7782;
-  --aws-title: #a9b2a8;
-  --aws-blue: #3da5ff;
-  --aws-blue-hover: #70bdff;
+  --aws-title: #f0f2f5;
+  --aws-blue: #4da6ff;
+  --aws-blue-hover: #7cc0ff;
   --aws-orange: #f59e2d;
   --aws-divider: #2c313a;
 }
@@ -114,12 +114,12 @@
 /* Top breadcrumb bar */
 #top-bar {
   background: var(--aws-content-bg) !important;
-  border-bottom: 1px solid #22262c;
+  border-bottom: 1px solid #2d333b;
   height: auto;
   padding: 10px 24px;
 }
 
-/* Main dark content container */
+/* Main gray content container */
 html,
 body,
 #body {
@@ -157,13 +157,15 @@ body,
   color: var(--aws-text);
 }
 
-/* Images */
+/* Images — smaller, balanced sizing */
 #body-inner img {
   display: block;
-  max-width: 100%;
+  width: auto;
   height: auto;
+  max-width: 80%;
+  max-height: 420px;
   margin: 1.5rem auto;
-  border: 1px solid #2c313a;
+  border: 1px solid #30363d;
   border-radius: 6px;
   background: #171a1f;
 }
@@ -200,5 +202,9 @@ body,
   }
   #sidebar #header-wrapper {
     min-height: 80px;
+  }
+  #body-inner img {
+    max-width: 100%;
+    max-height: 360px;
   }
 }
