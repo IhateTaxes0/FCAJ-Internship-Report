@@ -28,5 +28,3 @@ Welcome to my internship report. This website documents my learning activities a
 6. [Self-Assessment](./6-self-assessment/)
 7. [Sharing and Feedback](./7-sharing-and-feedback/)
 8. [References](./8-references/)
-
-> **Note:** Sections not documented in the supplied DOCX are clearly marked for completion. No activities, screenshots, or evidence have been fabricated.
