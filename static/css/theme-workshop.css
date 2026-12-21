@@ -1,44 +1,254 @@
+/* Clean AWS Study Group / FCAJ Workshop Theme (modernized) */
 :root {
-  --MAIN-TEXT-color: #323235;
-  --MAIN-TITLES-TEXT-color: #778ba5;
-  --MAIN-LINK-color: #4881cd;
-  --MAIN-LINK-HOVER-color: #599af1;
-  --MAIN-ANCHOR-color: #4881cd;
-  --MENU-HEADER-BG-color: #283e5b;
-  --MENU-HEADER-BORDER-color: #435c7c;
-  --MENU-SEARCH-BG-color: #202c3c;
-  --MENU-SEARCH-BOX-color: #4d6584;
-  --MENU-SEARCH-BOX-ICONS-color: #4d6584;
-  --MENU-SECTIONS-ACTIVE-BG-color: #0a0c0e;
-  --MENU-SECTIONS-BG-color: #1c222a;
-  --MENU-SECTIONS-LINK-color: #ccc;
-  --MENU-SECTIONS-LINK-HOVER-color: #e6e6e6;
-  --MENU-SECTION-ACTIVE-CATEGORY-color: #777;
-  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #fff;
-  --MENU-VISITED-color: #33a1ff;
-  --MENU-SECTION-HR-color: #20272b;
+  --MAIN-TEXT-color: #16191f;
+  --MAIN-TITLES-TEXT-color: #16191f;
+  --MAIN-LINK-color: #0972d3;
+  --MAIN-LINK-HOVER-color: #033160;
+  --MAIN-ANCHOR-color: #0972d3;
+
+  --MENU-HEADER-BG-color: #161e2d;
+  --MENU-HEADER-BORDER-color: #2c384a;
+  --MENU-SEARCH-BG-color: #0f1520;
+  --MENU-SEARCH-BOX-color: #3a4a5e;
+  --MENU-SEARCH-BOX-ICONS-color: #8d99a8;
+  --MENU-SECTIONS-ACTIVE-BG-color: #232f3e;
+  --MENU-SECTIONS-BG-color: #161e2d;
+  --MENU-SECTIONS-LINK-color: #d5dbdb;
+  --MENU-SECTIONS-LINK-HOVER-color: #ffffff;
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #ffffff;
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: #232f3e;
+  --MENU-VISITED-color: #539fe5;
+  --MENU-SECTION-HR-color: #2a3444;
 }
-body { color: var(--MAIN-TEXT-color) !important; font-family: 'Montserrat', sans-serif; text-align: left; }
-h1,h2,h3,h4,h5 { color: var(--MAIN-TITLES-TEXT-color) !important; font-family: 'Montserrat', sans-serif; }
-a { color: var(--MAIN-LINK-color); }
-a:hover { color: var(--MAIN-LINK-HOVER-color); }
-.anchor { color: var(--MAIN-ANCHOR-color); }
-#sidebar { background-color: var(--MENU-SECTIONS-BG-color); }
-#sidebar #header-wrapper { background: var(--MENU-HEADER-BG-color); color: var(--MENU-SEARCH-BOX-color); border-color: var(--MENU-HEADER-BORDER-color); }
-#sidebar .searchbox { border-color: var(--MENU-SEARCH-BOX-color); background: var(--MENU-SEARCH-BG-color); }
-#sidebar .searchbox * { color: var(--MENU-SEARCH-BOX-ICONS-color); }
-#sidebar ul.topics > li.parent, #sidebar ul.topics > li.active { background: var(--MENU-SECTIONS-ACTIVE-BG-color); }
-#sidebar a { color: var(--MENU-SECTIONS-LINK-color); }
-#sidebar a:hover { color: var(--MENU-SECTIONS-LINK-HOVER-color); }
-#sidebar ul li.active > a { background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color); color: var(--MENU-SECTION-ACTIVE-CATEGORY-color) !important; }
-#sidebar hr { border-color: var(--MENU-SECTION-HR-color); }
-#sidebar ul li.visited > a .read-icon { color: var(--MENU-VISITED-color); }
-#sidebar #footer { padding-top: 20px !important; color: #ccc; }
-#sidebar #footer h2.github-title { font-size: 20px; color: #fd9827 !important; margin: 10px 0 5px; padding: 30px 0 0; font-weight: normal !important; border-top: 1px dotted #384657; }
-#sidebar #footer h3.github-title { font-size: 14px; margin: 10px 0 5px; padding: 0; text-transform: uppercase; letter-spacing: .15px; }
-#sidebar #footer h5.copyright, #sidebar #footer p.build-number { font-size: 10px; letter-spacing: .15px; line-height: 150% !important; }
-#navigation a.nav-prev, #navigation a.nav-next { color: #f19e39 !important; }
-#navigation a.nav-prev:hover, #navigation a.nav-next:hover { color: #e07d04 !important; }
-pre { background-color: var(--MENU-SECTIONS-BG-color) !important; }
-div.notices.info p { border-top: 30px solid #fd9827; background: #fff2db; }
-textarea:focus, input:focus, select:focus { box-shadow: none; }
+
+body {
+  color: var(--MAIN-TEXT-color);
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--MAIN-TITLES-TEXT-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2rem;
+  border-bottom: 1px solid #e9ebed;
+  padding-bottom: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+  margin-top: 1.5rem;
+}
+
+a {
+  color: var(--MAIN-LINK-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--MAIN-LINK-HOVER-color);
+  text-decoration: underline;
+}
+
+.anchor {
+  color: #aab7b8;
+}
+
+/* Sidebar */
+#sidebar {
+  background-color: var(--MENU-SECTIONS-BG-color);
+  border-right: 1px solid var(--MENU-SECTION-HR-color);
+}
+
+#sidebar #header-wrapper {
+  background: var(--MENU-HEADER-BG-color);
+  color: #ffffff;
+  border-bottom: 1px solid var(--MENU-HEADER-BORDER-color);
+}
+
+#sidebar .searchbox {
+  border: 1px solid var(--MENU-SEARCH-BOX-color);
+  background: var(--MENU-SEARCH-BG-color);
+  border-radius: 6px;
+}
+
+#sidebar .searchbox * {
+  color: var(--MENU-SEARCH-BOX-ICONS-color);
+}
+
+#sidebar ul.topics > li.parent,
+#sidebar ul.topics > li.active {
+  background: var(--MENU-SECTIONS-ACTIVE-BG-color);
+}
+
+#sidebar a {
+  color: var(--MENU-SECTIONS-LINK-color);
+  text-decoration: none;
+}
+
+#sidebar a:hover {
+  color: var(--MENU-SECTIONS-LINK-HOVER-color);
+  text-decoration: none;
+}
+
+#sidebar ul li.active > a {
+  background: var(--MENU-SECTION-ACTIVE-CATEGORY-BG-color);
+  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color);
+  font-weight: 600;
+}
+
+#sidebar hr {
+  border-color: var(--MENU-SECTION-HR-color);
+}
+
+#sidebar ul li.visited > a .read-icon {
+  color: var(--MENU-VISITED-color);
+}
+
+/* Footer inside sidebar */
+#sidebar #footer {
+  padding-top: 18px;
+  color: #9ba7b6;
+  font-size: 12px;
+}
+
+#sidebar #footer h2.github-title {
+  font-size: 15px;
+  color: #f2f3f3;
+  margin: 10px 0 4px;
+  padding: 18px 0 0;
+  font-weight: 600;
+  border-top: 1px solid var(--MENU-SECTION-HR-color);
+}
+
+#sidebar #footer h3.github-title {
+  font-size: 11px;
+  color: #8d99a8;
+  margin: 8px 0 4px;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#sidebar #footer h5.copyright,
+#sidebar #footer p.build-number {
+  font-size: 11px;
+  color: #7d8998;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+/* Prev / Next navigation arrows */
+#navigation a.nav-prev,
+#navigation a.nav-next {
+  color: #414d5c;
+  transition: color 0.15s ease;
+}
+
+#navigation a.nav-prev:hover,
+#navigation a.nav-next:hover {
+  color: #0972d3;
+}
+
+/* Code blocks */
+pre {
+  background-color: #161e2d;
+  color: #e6edf3;
+  border: 1px solid #2c384a;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+code {
+  background: #f2f3f3;
+  color: #16191f;
+  border: 1px solid #e1e4e8;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+  font-size: 14px;
+}
+
+table th {
+  background: #fafafa;
+  color: #16191f;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid #d5dbdb;
+  padding: 10px 12px;
+}
+
+table td {
+  border: 1px solid #e9ebed;
+  padding: 9px 12px;
+  vertical-align: top;
+}
+
+/* Subtle AWS-docs style callout boxes */
+div.notices.info p {
+  border-top: none;
+  border-left: 4px solid #0972d3;
+  background: #f2f8fd;
+  color: #16191f;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+}
+
+div.notices.note p {
+  border-top: none;
+  border-left: 4px solid #5f6b7a;
+  background: #f6f8fa;
+  color: #16191f;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+}
+
+div.notices.warning p {
+  border-top: none;
+  border-left: 4px solid #ec7211;
+  background: #fff8f2;
+  color: #16191f;
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 2px rgba(9, 114, 211, 0.25);
+  outline: none;
+}

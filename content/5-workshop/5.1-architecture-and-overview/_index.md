@@ -10,9 +10,9 @@ pre: "<b>5.1. </b>"
 
 This workshop implements the observability, alerting, and storage cost-governance layer on top of the deployed **Project-GamePulse** production environment in AWS Region `ap-southeast-2` (Sydney), Account `740637886000`.
 
-![GamePulse Architecture](/FCAJ-Internship-Report/img/architech.jpg)
+![GamePulse Architecture](/img/architech.jpg)
 
-
+![GamePulse Full DevOps Architecture](/img/devops-graph.png)
 ### Live Production Baseline (Team Infrastructure)
 
 | Component | Exact Configuration | Notes |

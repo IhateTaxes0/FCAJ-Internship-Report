@@ -30,4 +30,4 @@ The career advice and technical lessons shared by senior members of the communit
 - Gained motivation to continue learning and applying AWS services on **Project-GamePulse**.
 
 ## Event Photos
-![AWS community day Screenshot](/images/community-day.jpg)
+![AWS community day Screenshot](/img/community-day.jpg)
