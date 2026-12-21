@@ -1,0 +1,21 @@
+baseURL = "https://ihatetaxes0.github.io/FCAJ-Internship-Report/"
+canonifyURLs = true
+relativeURLs = false
+theme = "hugo-theme-learn"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[params]
+  themeVariant = "workshop"
+  description = "First Cloud AI Journey Internship Report"
+  author = "Bui Duc Viet Linh"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+
+[Languages]
+[Languages.en]
+title = "Internship Report"
+weight = 1
+languageName = "English"
