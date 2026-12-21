@@ -8,6 +8,7 @@ home = ["HTML", "RSS", "JSON"]
 
 [params]
   themeVariant = "workshop"
+  customCSS = ["css/aws-branding.css"]
   description = "First Cloud AI Journey Internship Report"
   author = "Bui Duc Viet Linh"
   showVisitedLinks = true

@@ -1,0 +1,111 @@
+/* AWS-inspired branding for the FCAJ internship report. */
+:root {
+  --aws-navy: #232f3e;
+  --aws-blue: #146eb4;
+  --aws-blue-dark: #0b4f80;
+  --aws-orange: #ff9900;
+  --aws-light: #f2f3f3;
+  --aws-text: #232f3e;
+}
+
+/* Left navigation and its brand header */
+#sidebar,
+#sidebar #header-wrapper,
+#sidebar .highlightable {
+  background: var(--aws-navy) !important;
+}
+#sidebar #header-wrapper {
+  min-height: 116px;
+  padding: 18px 14px 12px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+#sidebar #header-wrapper #logo {
+  display: block;
+  min-height: 78px;
+  width: 100%;
+  background-image: url("../images/aws-study-group-logo.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+#sidebar #header-wrapper #logo a,
+#sidebar #header-wrapper #logo a:hover {
+  display: block;
+  min-height: 78px;
+  color: transparent !important;
+  font-size: 0 !important;
+  text-shadow: none !important;
+}
+#sidebar a,
+#sidebar .searchbox,
+#sidebar .searchbox input {
+  color: #e6edf3 !important;
+}
+#sidebar ul.topics > li > a,
+#sidebar ul li a {
+  color: #e6edf3 !important;
+  transition: color .15s ease, background-color .15s ease;
+}
+#sidebar ul li a:hover,
+#sidebar ul li.active > a,
+#sidebar ul li.parent > a {
+  color: var(--aws-orange) !important;
+}
+#sidebar ul.topics > li.active > a {
+  border-left: 3px solid var(--aws-orange);
+  background: rgba(255,255,255,.06);
+}
+#sidebar .searchbox {
+  background: rgba(255,255,255,.1) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 4px;
+}
+#sidebar .searchbox input {
+  background: transparent !important;
+}
+#sidebar hr {
+  border-color: rgba(255,255,255,.18) !important;
+}
+#sidebar #footer,
+#sidebar .footer {
+  color: #b7c4d1 !important;
+}
+
+/* Main report area */
+#body a,
+#body-inner a,
+#chapter a {
+  color: var(--aws-blue);
+}
+#body a:hover,
+#body-inner a:hover,
+#chapter a:hover {
+  color: var(--aws-orange);
+}
+#body h1, #body h2, #body h3,
+#body-inner h1, #body-inner h2, #body-inner h3 {
+  color: var(--aws-text);
+}
+#top-bar {
+  border-bottom: 1px solid #d5dbdb;
+}
+#body .nav-prev,
+#body .nav-next,
+#body-inner .btn {
+  color: var(--aws-blue);
+}
+
+/* Keep the layout clean and close to AWS documentation styling. */
+#body-inner {
+  max-width: 1100px;
+}
+#body-inner img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+@media (max-width: 768px) {
+  #sidebar #header-wrapper { min-height: 92px; }
+  #sidebar #header-wrapper #logo,
+  #sidebar #header-wrapper #logo a { min-height: 62px; }
+}

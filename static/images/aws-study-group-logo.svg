@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" role="img" aria-label="AWS Study Group">
+  <rect width="520" height="150" rx="12" fill="#232f3e"/>
+  <g transform="translate(22 18)">
+    <text x="0" y="70" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" letter-spacing="-5">aws</text>
+    <path d="M8 88 C55 119 132 119 183 87" fill="none" stroke="#ff9900" stroke-width="8" stroke-linecap="round"/>
+    <path d="M169 83 L187 85 L178 101" fill="none" stroke="#ff9900" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="230" y="67" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">STUDY GROUP</text>
+  <text x="232" y="101" fill="#b7c4d1" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2">FIRST CLOUD AI JOURNEY</text>
+</svg>
