@@ -1,5 +1,5 @@
 ---
-title: "4. Events Participated"
+title: "Events"
 date: 2026-12-21
 weight: 4
 chapter: true

@@ -1,5 +1,5 @@
 ---
-title: "8. References"
+title: "References"
 date: 2026-12-21
 weight: 8
 chapter: true
