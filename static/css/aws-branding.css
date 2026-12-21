@@ -1,4 +1,4 @@
-/* Dark-gray AWS branding matching the FCAJ workshop sample */
+/* Dark-gray AWS branding with guaranteed high-contrast text */
 :root {
   --aws-header-bg: #233349;
   --aws-header-border: #3c5879;
@@ -6,13 +6,15 @@
   --aws-active-bg: #0d1014;
   --aws-search-bg: #1a2433;
   --aws-search-border: #486280;
-  --aws-content-bg: #1f2328;   /* Soft dark gray page background */
-  --aws-text: #e6e8eb;
+  --aws-content-bg: #1f2328;      /* Dark gray page background */
+  --aws-surface-alt: #282e36;     /* Slightly lighter gray for tables/quotes/code */
+  --aws-border: #3b424c;
+  --aws-text: #f0f2f5;            /* High-contrast light text on dark gray */
   --aws-text-muted: #d0d4da;
-  --aws-number-muted: #6f7782;
-  --aws-title: #f0f2f5;
-  --aws-blue: #4da6ff;
-  --aws-blue-hover: #7cc0ff;
+  --aws-number-muted: #8b949e;
+  --aws-title: #ffffff;           /* Crisp white headings */
+  --aws-blue: #58a6ff;
+  --aws-blue-hover: #8ac2ff;
   --aws-orange: #f59e2d;
   --aws-divider: #2c313a;
 }
@@ -114,16 +116,32 @@
 /* Top breadcrumb bar */
 #top-bar {
   background: var(--aws-content-bg) !important;
-  border-bottom: 1px solid #2d333b;
+  background-color: var(--aws-content-bg) !important;
+  border-bottom: 1px solid var(--aws-border);
+  color: var(--aws-text-muted) !important;
   height: auto;
   padding: 10px 24px;
 }
 
-/* Main gray content container */
+#top-bar a,
+#top-bar span,
+#top-bar i,
+#breadcrumbs {
+  color: var(--aws-text-muted) !important;
+}
+
+#top-bar a:hover {
+  color: var(--aws-blue-hover) !important;
+}
+
+/* Main dark-gray content container */
 html,
 body,
-#body {
+#body,
+#body-inner,
+#chapter {
   background: var(--aws-content-bg) !important;
+  background-color: var(--aws-content-bg) !important;
   color: var(--aws-text) !important;
 }
 
@@ -131,33 +149,102 @@ body,
   max-width: 1000px;
   margin: 0 auto;
   padding: 28px 36px 64px;
-  color: var(--aws-text);
 }
 
-#body a,
+/* Force light, high-contrast text on all content elements */
+#body-inner p,
+#body-inner li,
+#body-inner ul,
+#body-inner ol,
+#body-inner span,
+#body-inner strong,
+#body-inner b,
+#body-inner em,
+#body-inner dt,
+#body-inner dd,
+#body-inner figcaption,
+#body-inner div,
+#chapter p,
+#chapter li {
+  color: var(--aws-text) !important;
+}
+
 #body-inner a,
+#body a,
 #chapter a {
   color: var(--aws-blue) !important;
 }
 
-#body a:hover,
 #body-inner a:hover,
+#body a:hover,
 #chapter a:hover {
   color: var(--aws-blue-hover) !important;
   text-decoration: underline;
 }
 
-#body h1, #body h2, #body h3, #body h4,
-#body-inner h1, #body-inner h2, #body-inner h3, #body-inner h4 {
+#body h1, #body h2, #body h3, #body h4, #body h5, #body h6,
+#body-inner h1, #body-inner h2, #body-inner h3, #body-inner h4, #body-inner h5, #body-inner h6,
+#chapter h1, #chapter h2, #chapter h3 {
   color: var(--aws-title) !important;
 }
 
-#body-inner p,
-#body-inner li {
-  color: var(--aws-text);
+#body-inner hr {
+  border-color: var(--aws-border) !important;
 }
 
-/* Images — smaller, balanced sizing */
+/* Blockquotes & notices */
+#body-inner blockquote {
+  background: var(--aws-surface-alt) !important;
+  border-left: 4px solid var(--aws-orange) !important;
+  color: var(--aws-text) !important;
+  padding: 12px 16px;
+}
+
+/* Tables */
+#body-inner table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+}
+
+#body-inner table th {
+  background: var(--aws-surface-alt) !important;
+  color: var(--aws-title) !important;
+  border: 1px solid var(--aws-border) !important;
+  padding: 10px 12px;
+}
+
+#body-inner table td {
+  background: var(--aws-content-bg) !important;
+  color: var(--aws-text) !important;
+  border: 1px solid var(--aws-border) !important;
+  padding: 9px 12px;
+}
+
+/* Code blocks & inline code */
+#body-inner pre {
+  background: #14171a !important;
+  color: #f0f2f5 !important;
+  border: 1px solid var(--aws-border) !important;
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+#body-inner code {
+  background: var(--aws-surface-alt) !important;
+  color: #f0f2f5 !important;
+  border: 1px solid var(--aws-border) !important;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+#body-inner pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+}
+
+/* Images — balanced sizing, smaller profile photo */
 #body-inner img {
   display: block;
   width: auto;
@@ -165,9 +252,15 @@ body,
   max-width: 80%;
   max-height: 420px;
   margin: 1.5rem auto;
-  border: 1px solid #30363d;
+  border: 1px solid var(--aws-border);
   border-radius: 6px;
   background: #171a1f;
+}
+
+#body-inner img[src*="cv.jpg"] {
+  max-width: 220px;
+  max-height: 280px;
+  border-radius: 8px;
 }
 
 /* Buttons & navigation arrows */
