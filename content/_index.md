@@ -16,6 +16,7 @@ chapter: false
 
 Welcome to my internship report. This website documents my learning activities and technical contributions to Project-GamePulse, including an 11-week worklog and a proposal focused on AWS observability, alerting, and storage lifecycle management.
 
+![AWS community day Screenshot](/img/cv.jpg)
 ## Report contents
 
 1. [Worklog](./1-worklog/)
