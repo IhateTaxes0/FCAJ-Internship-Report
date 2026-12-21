@@ -6,39 +6,41 @@ chapter: false
 pre: "<b>5.7. </b>"
 ---
 
-## Important Note
+Only run cleanup commands after saving screenshots, evidence, and required PostgreSQL backups (`dumps/`).
 
-Preserve required database backups and report screenshots before deleting any workshop resources.
-
-## Cleanup Steps
-
-1. **Delete CloudWatch Alarms:**
+### 1. Delete CloudWatch Alarms
 
 ```bash
 aws cloudwatch delete-alarms \
-  --alarm-names gamepulse-ec2-high-cpu gamepulse-ec2-status-check-failed \
-  --region ap-southeast-2
+  --alarm-names \
+    gamepulse-ec2-high-cpu \
+    gamepulse-ec2-status-check-failed \
+    gamepulse-rds-high-cpu \
+    gamepulse-rds-low-free-storage \
+  --region "$AWS_REGION"
 ```
 
-2. **Delete the CloudWatch Log Group (optional):**
+### 2. Delete the CloudWatch Log Group (Optional)
 
 ```bash
 aws logs delete-log-group \
-  --log-group-name /gamepulse/prod \
-  --region ap-southeast-2
+  --log-group-name "$LOG_GROUP" \
+  --region "$AWS_REGION"
 ```
 
-3. **Delete the SNS Topic:**
+> **Note:** Remove or update the `logging:` block in `docker-compose.prod.yml` before deleting `/gamepulse/prod` if containers are still running with `awslogs` enabled.
+
+### 3. Delete the SNS Topic
 
 ```bash
 aws sns delete-topic \
-  --topic-arn arn:aws:sns:ap-southeast-2:740637886000:gamepulse-prod-alerts \
-  --region ap-southeast-2
+  --topic-arn "$TOPIC_ARN" \
+  --region "$AWS_REGION"
 ```
 
-4. **Remove S3 Lifecycle Policy or Temporary Objects (only if decommissioning):**
+### 4. Remove Temporary S3 Query Outputs & Lifecycle Policy (Only If Decommissioning)
 
 ```bash
-aws s3 rm s3://gamepulse-data-prod/athena-results/ --recursive
-aws s3api delete-bucket-lifecycle --bucket gamepulse-data-prod
+aws s3 rm "s3://$S3_BUCKET/athena-results/" --recursive
+aws s3api delete-bucket-lifecycle --bucket "$S3_BUCKET"
 ```

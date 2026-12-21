@@ -6,18 +6,23 @@ chapter: false
 pre: "<b>5.6. </b>"
 ---
 
-## Verification Checklist
+### 5.6.1. Local Static & Security Checks (Passed on `4a2ddad`)
 
-| Component | Verification Step | Expected Result |
+| Check | Tool / Method | Result |
 |---|---|---|
-| **CloudWatch Logs** | Open **CloudWatch → Log groups → `/gamepulse/prod`** | Log streams exist for `gateway`, `catalog`, `admin`, `analytics`, and `pipeline`; retention = **14 days** |
-| **CloudWatch Alarms** | Open **CloudWatch → Alarms** | Alarms show state `OK` after test reset |
-| **Amazon SNS** | Check **SNS → Topics → `gamepulse-prod-alerts`** | Email subscription status = **Confirmed**; test email received |
-| **S3 Lifecycle** | Open **S3 → `gamepulse-data-prod` → Management → Lifecycle rules** | All 3 prefix rules (`raw/`, `dumps/`, `athena-results/`) show **Enabled** |
-| **IAM Scope** | Review `gamepulse-ec2-role` inline policy | Scoped to `/gamepulse/prod` logs and `gamepulse-data-prod` prefixes only |
+| IAM & Lifecycle JSON syntax | Python `json.load` on all 5 `infra/aws/*.json` files | **PASSED** |
+| Workflow & Compose YAML syntax | `yaml.safe_load` + `awslogs` driver assertions | **PASSED** |
+| Shell script syntax | `bash -n` on both `infra/scripts/*.sh` scripts | **PASSED** |
+| CloudFront removal audit | `git grep -in cloudfront` across repo | **PASSED** (`0` hits) |
+| Production dependency audit | `npm.cmd audit --omit=dev` | **PASSED** (`0` vulnerabilities) |
 
-## Cost & Operational Evaluation
+### 5.6.2. Live Operational Verification Checklist
 
-- **Log Costs:** Capped by enforcing 14-day retention on `/gamepulse/prod`.
-- **Alerting Costs:** Minimal SNS email volume at demonstration scale.
-- **Storage Costs:** Automated transition of `raw/` to `STANDARD_IA`, `dumps/` to `GLACIER_IR`, and 7-day expiry of `athena-results/` eliminates manual cleanup and prevents unbounded growth.
+| Component | How to Verify | Expected Result |
+|---|---|---|
+| **CloudWatch Logs** | Open **CloudWatch → Log groups → `/gamepulse/prod`** | Log streams appear for `gateway`, `catalog`, `admin`, `analytics`, and `pipeline`; retention = **14 days** |
+| **CloudWatch Alarms** | Run `aws cloudwatch describe-alarms --alarm-name-prefix gamepulse-` | All alarms listed and in `OK` state after test reset |
+| **Amazon SNS** | Run `aws sns list-subscriptions-by-topic --topic-arn "$TOPIC_ARN"` | Email subscription status = **Confirmed**; test email received |
+| **S3 Lifecycle** | Open **S3 → `gamepulse-data-prod` → Management → Lifecycle rules** | All 3 rules (`raw/`, `dumps/`, `athena-results/`) show **Enabled** |
+| **IAM Least Privilege** | Inspect `gamepulse-ec2-role` inline policy | Scoped strictly to `/gamepulse/prod` logs and `gamepulse-data-prod` prefixes |
+| **Application Health** | Verify live endpoints (`23/23` returning `HTTP 200 OK`) | `gateway`, `catalog`, `analytics`, `admin` healthy |

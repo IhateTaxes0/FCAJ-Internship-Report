@@ -1,30 +1,29 @@
 ---
-title: "5. Workshop"
+title: "Workshop"
 date: 2026-12-21
 weight: 5
 chapter: true
 pre: "<b>5. </b>"
 ---
 
-# GamePulse – AWS Observability, Alerting & Storage Lifecycle Workshop
+### Chapter 5
 
-This workshop provides a step-by-step guide to configuring centralized container logging, automated operational alerting, and cost-efficient storage lifecycle management for the **GamePulse** platform on AWS (`ap-southeast-2`, AWS Account `740637886000`), focusing on **Amazon CloudWatch**, **Amazon SNS**, and **Amazon S3 Lifecycle**.
+# Workshop
 
-### Workshop Objectives
+## GamePulse — AWS Observability, Alerting & Storage Lifecycle Workshop
 
-- Configure centralized container logging with **Amazon CloudWatch Logs** (`awslogs` driver) and 14-day retention.
-- Set up **CloudWatch Alarms** to monitor critical EC2 and RDS health metrics.
-- Create and subscribe **Amazon SNS** topics for automated incident notification delivery.
-- Apply **Amazon S3 Lifecycle** rules on `s3://gamepulse-data-prod` to automate tiering and expiration.
-- Verify log ingestion, alarm-to-SNS notifications, and S3 lifecycle policy behavior.
-- Perform resource cleanup to prevent unnecessary AWS charges.
+This hands-on workshop documents the **DevOps Engineering** operational layer for **Project-GamePulse** in AWS Region `ap-southeast-2` (Sydney), AWS Account `740637886000`. While core compute (`EC2`), database (`RDS`), and IAM identity baseline are owned by other team members, this workshop focuses on my three assigned AWS features:
+
+1. **Amazon CloudWatch** — Centralized container logging (`awslogs` driver → `/gamepulse/prod`, 14-day retention) plus EC2 and RDS health metrics and alarms.
+2. **Amazon SNS** — Automated operational incident alerting via email (`gamepulse-prod-alerts`).
+3. **Amazon S3 Lifecycle** — Automated storage tiering, multipart upload cleanup, and expiration on `s3://gamepulse-data-prod`.
 
 ### Workshop Contents
 
-1. [5.1. Architecture and Overview](5.1-architecture-and-overview/)
-2. [5.2. Prerequisites](5.2-prerequisites/)
-3. [5.3. Amazon CloudWatch Setup](5.3-amazon-cloudwatch-setup/)
-4. [5.4. Amazon SNS & CloudWatch Alarms Setup](5.4-amazon-sns-and-alarms-setup/)
-5. [5.5. Amazon S3 Lifecycle Setup](5.5-amazon-s3-lifecycle-setup/)
-6. [5.6. System Verification and Evaluation](5.6-system-verification-and-evaluation/)
-7. [5.7. Cleanup](5.7-cleanup/)
+- **5.1.** Architecture and Overview
+- **5.2.** Prerequisites
+- **5.3.** Amazon CloudWatch Setup
+- **5.4.** Amazon SNS & CloudWatch Alarms Setup
+- **5.5.** Amazon S3 Lifecycle Setup
+- **5.6.** System Verification and Evaluation
+- **5.7.** Cleanup

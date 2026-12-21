@@ -6,37 +6,34 @@ chapter: false
 pre: "<b>5.5. </b>"
 ---
 
-## 5.5.1. Review S3 Bucket Prefixes
+### 5.5.1. Review S3 Bucket Prefix Layout
 
-Confirm `s3://gamepulse-data-prod` separates objects into three prefixes:
+`s3://gamepulse-data-prod` stores three distinct categories of files:
 
-- `raw/` — immutable `NDJSON.gz` raw API payloads and exported snapshots
-- `dumps/` — PostgreSQL backup dumps
-- `athena-results/` — temporary Athena SQL query results
+- **`raw/`** — Immutable `NDJSON.gz` API payloads written by `pipeline/src/gamepulse_pipeline/storage/__init__.py` using the key structure:
+  `raw/source=<source>/endpoint=<endpoint>/dt=YYYY-MM-DD/run_id=<uuid>/part-0001.ndjson.gz`
+- **`dumps/`** — PostgreSQL backup dumps (such as `gamepulse_data_2026-12-18.dump`, `55.5 MB`).
+- **`athena-results/`** — Ephemeral SQL query output files produced by Amazon Athena.
 
-## 5.5.2. Apply `s3-lifecycle.json` Policy
+### 5.5.2. Apply `s3-lifecycle.json`
 
-Apply the lifecycle configuration stored in the repository:
+Apply the lifecycle policy from `Project-GamePulse/infra/aws/s3-lifecycle.json`:
 
 ```bash
 aws s3api put-bucket-lifecycle-configuration \
-  --bucket gamepulse-data-prod \
+  --bucket "$S3_BUCKET" \
   --lifecycle-configuration file://Project-GamePulse/infra/aws/s3-lifecycle.json
 ```
 
-Active rule behavior:
+| Prefix | Transition | Expiration | Abort Incomplete Multipart | Rationale |
+|---|---|---|---|---|
+| `raw/` | `STANDARD_IA` after **30 days** | Never expire | After **7 days** | Cuts storage cost on immutable historical API data without losing it |
+| `dumps/` | `GLACIER_IR` after **30 days** | Expire after **90 days** | — | Keeps recent backups fast to restore while pruning stale dumps |
+| `athena-results/` | — | Expire after **7 days** | — | Automatically purges temporary SQL query outputs |
 
-| Prefix | Transition Rule | Expiration Rule | Abort Incomplete Multipart |
-|---|---|---|---|
-| `raw/` | `STANDARD_IA` after 30 days | None (retained) | 7 days |
-| `dumps/` | `GLACIER_IR` after 30 days | 90 days | — |
-| `athena-results/` | — | 7 days | — |
-
-## 5.5.3. Verify Lifecycle Rules
-
-Confirm the rules are active:
+### 5.5.3. Verify Active Lifecycle Rules
 
 ```bash
 aws s3api get-bucket-lifecycle-configuration \
-  --bucket gamepulse-data-prod
+  --bucket "$S3_BUCKET"
 ```
